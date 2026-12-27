@@ -5,9 +5,12 @@ score. Score is instrumental; catching species is the objective.
 
 ## Setup
 
+You need [uv](https://docs.astral.sh/uv/). It fetches Python 3.13 if you don't have it; the pinned PyTorch has no build for 3.15 yet.
+
 ```sh
 uv sync
 # supply your own ROM dump:
+mkdir -p roms
 cp "Pokemon Pinball (USA, Australia) (Rumble Version)....gbc" roms/pokemon_pinball.gbc
 uv run python -m voltorb.tools.validate --frames 40000 --games 3
 ```
